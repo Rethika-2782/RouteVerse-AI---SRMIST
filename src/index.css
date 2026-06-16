@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1A2238 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A2238;
+  border-radius: 4px;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-base-950 text-slate-200 font-body antialiased;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(157,107,255,0.10), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(56,232,224,0.08), transparent 45%);
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glass panel */
+.glass {
+  background: rgba(16, 22, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(10, 14, 26, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Grid texture overlay used as the signature ambient layer */
+.city-grid {
+  background-image:
+    linear-gradient(rgba(56,232,224,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,232,224,0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #38E8E0 0%, #9D6BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* visible focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #38E8E0;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
